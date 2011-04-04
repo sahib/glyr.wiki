@@ -1,20 +1,19 @@
-The only dependency of glyr is libcurl.
-
-To compile glyr you need:
+*Dependencies:*
 * libcurl (devel and binary)
 * cmake 
 * git (optional) 
 
 *Note:* For running `glyrc` you only need libcurl in binary form.
-
 The rest of the procedure is just easy:
 
 *If you have git installed:*
-* `git clone https://github.com/sahib/glyr.git`
+* @git clone https://github.com/sahib/glyr.git@
 
 *else download a tarball:*
-* `wget --no-check-certificate http://github.com/sahib/glyr/tarball/master -O glyr.tar`
-* `tar xfv rmlint.tar`
+* @wget --no-check-certificate http://github.com/sahib/glyr/tarball/master -O glyr.tar@
+* @tar xfv rmlint.tar@
 
-* `cmake .`
-* `make  && sudo make install`
+_after_ downloading:
+* @cd glyr@
+* @cmake -DCMAKE_INSTALL_PREFIX=/usr .@
+* @make  && sudo make install@
