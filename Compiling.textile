@@ -17,3 +17,7 @@ _after_ downloading:
 * @cd glyr@
 * @cmake -DCMAKE_INSTALL_PREFIX=/usr .@
 * @make  && sudo make install@
+
+*Windows*
+The steps above should work for flawless for Linux/Mac OS X
+For Windows you gonna need the MinGW compiler with the libcurl packages installed.
