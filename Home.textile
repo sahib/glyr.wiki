@@ -1,0 +1,11 @@
+h1. Welcome to the glyrwiki.
+
+This is a pretty empty place still, I'm sorry.
+
+_If you wanted to get started quickly:_
+# Look at "src/examples.c":https://github.com/sahib/glyr/blob/master/src/example.c
+# Look at "src/threads.c":https://github.com/sahib/glyr/blob/master/src/threads.c
+# Look at the "API Reference":http://sahib.github.com/glyr/doc/html/glyr_8h.html.
+# Look at "src/glyr.c":https://github.com/sahib/glyr/blob/master/src/main.c if you really haven't enough. All functions are called there at least once.
+
+Also, don't hesitate to mail me at for any question <sahib@online.de>
