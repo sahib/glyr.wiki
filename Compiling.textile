@@ -18,6 +18,8 @@ _after_ downloading:
 * @cmake -DCMAKE_INSTALL_PREFIX=/usr .@
 * @make  && sudo make install@
 
+Ruby bindings are compiled if -DSWIG_RUBY is passed additionally to the cmakeline.
+
 *Windows*
 The steps above should work for flawless for Linux/Mac OS X
 For Windows you gonna need the MinGW compiler with the libcurl packages installed.
