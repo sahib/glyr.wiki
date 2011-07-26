@@ -1,8 +1,7 @@
 *A random list of hints:*
-- Use valgrind to check for memory errors. Libglyr uses GLib which has some functions that confuse valgrind.
-  Run valgrind like this therefore: @G_DEBUG=gc-friendly G_SLICE=always-malloc  vg ./bin/glyrc <arguments>@
-- If you want to develop a provider, i.e. for some great lyrics-site: 
+  * Use valgrind to check for memory errors. Libglyr uses GLib which has some functions that confuse valgrind.
+  Run valgrind like this therefore: @G_DEBUG=gc-friendly G_SLICE=always-malloc  valgrind ./bin/glyrc <arguments>@
+  * If you want to develop a provider, i.e. for some great lyrics-site: 
   Just look at the existing providers and add your's to @register_plugins.c@ - Thanks!
-- If you want to add some new type of metadata (fetcher), also use the existing examples.
+  * If you want to add some new type of metadata (fetcher), also use the existing examples.
   Also, add it to @register_plugins.c@ - libglyr is made for hackability.
-  
