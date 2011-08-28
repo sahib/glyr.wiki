@@ -1,9 +1,11 @@
 h2. Commandline arguments
 
+You might want to read "the README":https://github.com/sahib/glyr first.
+
 h6. @-f --from <string>@
 
 <blockquote>
-Tell @glyrc@ where you want your meta data want from.
+Tell @glyrc@ where you want to get your metadata from.
 You can get a full list of providers for each getter by running @glyrc -L@
 The string you can pass here looks like this example for _cover_:
 ** @lastfm;google@
@@ -189,6 +191,10 @@ h6. @-k --proxy <proxystring>@
 
 <blockquote>
 The proxy to use, if any.
+It is passed in the form: [protocol://][user:pass@]yourproxy.domain[:port]
+*Example:*
+* Proxy.fh-hof.de:3128
+* http://hman:rootroot@godserve.com:666
 </blockquote>
 
 h6. @-L --list@
@@ -202,7 +208,7 @@ h6. @-F --formats <formatstring>@
 <blockquote>
 For the getters @cover@ and @artistphoto@ only.
 The allowed formats for images, in a comma separated list.
-Example:
+*Example:*
 * "png;jpeg"
 * "png;jpeg;tiff;jpg;" (default) 
 
@@ -225,7 +231,7 @@ Whenever a item is retrieved the command *cmd* is executed.
 The command might contain the special string '<path>' that is 
 expanded with the path to the item at runtime.
 
-Examples:
+*Examples:*
 * @cat <path>; echo@
 Prints the items to the terminal.
 * @rm <path>@
