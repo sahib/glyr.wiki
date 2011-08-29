@@ -4,6 +4,8 @@ You might want to read "the README":https://github.com/sahib/glyr first.
 
 h2.  
 
+h3. GENERAL OPTIONS
+
 h6. @-f --from <string>@
 
 <blockquote>
@@ -31,6 +33,68 @@ Outputs file to _stderr_
 ** @null@
 Outputs item nowhere
 </blockquote> 
+
+
+h6. @-n --number <num>@
+
+<blockquote>
+How many items should be delivered, by default only one item is searched.
+The number of results is not guaranteed to be _num_, but should be at max. _num_
+A value of _0_ will cause @libglyr@ to deliver everything it finds.
+</blockquote>
+
+h6. @-t --lang <langcode>@
+
+<blockquote>
+Some providers offer localized content, or content only being available in certain countries.
+Examples are: last.fm, amazon and google.
+The language is given in ISO 639-1 codes like 'de' or 'en'.
+Alternatively you can set it to 'auto', which will cause @libglyr@
+to guess your language by your locale. 
+This is the default behavior.
+</blockquote>
+
+h6. @-f --fuzzyness <integer>@
+
+<blockquote>
+@libglyr@ features fuzzy matching to enhance searchresults.
+Look at the string *"Carl"* and the accidentally misstyped version *"Kalr"*:
+Those strings will be compares using the "Levenshtein distance":http://en.wikipedia.org/wiki/Levenshtein_distance which basically counts
+the number of edit, substitute and delete operations to transfrom *"Carl"* into "Kalr".
+The distance in this case is 3 since three substitutions are needed.
+The _fuzzyness_ parameter is the maximum distance two strings may have to match.
+A high distance (like about 10) matches even badly misstyped strings, but also introduces bad results.
+Low settings however will omit some good results.
+
+The default values is currently _4_.
+To be more secure some correction is applied:
+* Adele - *19* 
+* Adele - *21* 
+* lv-distance = 2 which is <= 4
+* But since the lv-distance is the same as the length "*21*" it won't match.
+
+The easiest way to prevent this, is "to tag your music":http://musicbrainz.org/doc/MusicBrainz_Picard.
+
+</blockquote>
+
+h6. @-q --qsratio <float>@
+
+<blockquote>
+A float in the range [0.0..1.0].
+It tells @libglyr@ how to weight quality and speed.
+A value of 0.0 prefers fast providers, 1.0 high-quality providers.
+The default is _0.85_.
+</blockquote>
+
+h6. @-x --plugmax <integer>@
+
+<blockquote>
+The maximum number of items a _provider_ may retrieve.
+Use this to split up your search over several sources.
+{color:red}Note: This might be removed in future releases.
+</blockquote>
+
+h3. NETWORK OPTIONS
 
 h6. @-p --parallel <integer>@
 
@@ -61,36 +125,19 @@ The maximum number of seconds to wait till a connection is canceled.
 Generally, you shouldn't use this anyway.
 </blockquote>
 
-h6. @-x --plugmax <integer>@
+h6. @-k --proxy <proxystring>@
 
 <blockquote>
-The maximum number of items a _provider_ may retrieve.
-Use this to split up your search over several sources.
-{color:red}Note: This might be removed in future releases.
+The proxy to use, if any.
+It is passed in the form: [protocol://][user:pass@]yourproxy.domain[:port]
+*Example:*
+* Proxy.fh-hof.de:3128
+* http://hman:rootroot@godserve.com:666
+
+Since internally libcurl is used the proxy may also read from env_vars like http_proxy automagically.
 </blockquote>
 
-h6. @-v --verbosity <integer>@
-
-<blockquote>
-The verbosity level that is used by __libglyr__:
-* 0: No output, but fatal errors.
-* 1: Basic warnings.
-* 2: Normal informal output
-* 3: Basic debug output
-* 4: Full debug output
-</blockquote>
-
-h6. @-h --help@
-
-<blockquote>
-The very short version of this text.
-</blockquote>
-
-h6. @-V --version@
-
-<blockquote>
-Print version string and exit.
-</blockquote>
+h3. PROVIDER SPECIFIC OPTIONS
 
 h6. @-d --download@
 
@@ -158,75 +205,6 @@ For the getters @cover@ and @artistphoto@ only.
 The minimum size an image may have, assuming it to be quadratic.
 </blockquote>
 
-h6. @-n --number <num>@
-
-<blockquote>
-How many items should be delivered, by default only one item is searched.
-The number of results is not guaranteed to be _num_, but should be at max. _num_
-A value of _0_ will cause @libglyr@ to deliver everything it finds.
-</blockquote>
-
-h6. @-t --lang <langcode>@
-
-<blockquote>
-Some providers offer localized content, or content only being available in certain countries.
-Examples are: last.fm, amazon and google.
-The language is given in ISO 639-1 codes like 'de' or 'en'.
-Alternatively you can set it to 'auto', which will cause @libglyr@
-to guess your language by your locale. 
-This is the default behavior.
-</blockquote>
-
-h6. @-f --fuzzyness <integer>@
-
-<blockquote>
-@libglyr@ features fuzzy matching to enhance searchresults.
-Look at the string *"Carl"* and the accidentally misstyped version *"Kalr"*:
-Those strings will be compares using the "Levenshtein distance":http://en.wikipedia.org/wiki/Levenshtein_distance which basically counts
-the number of edit, substitute and delete operations to transfrom *"Carl"* into "Kalr".
-The distance in this case is 3 since three substitutions are needed.
-The _fuzzyness_ parameter is the maximum distance two strings may have to match.
-A high distance (like about 10) matches even badly misstyped strings, but also introduces bad results.
-Low settings however will omit some good results.
-
-The default values is currently _4_.
-To be more secure some correction is applied:
-* Adele - *19* 
-* Adele - *21* 
-* lv-distance = 2 which is <= 4
-* But since the lv-distance is the same as the length "*21*" it won't match.
-
-The easiest way to prevent this, is "to tag your music":http://musicbrainz.org/doc/MusicBrainz_Picard.
-
-</blockquote>
-
-h6. @-q --qsratio <float>@
-
-<blockquote>
-A float in the range [0.0..1.0].
-It tells @libglyr@ how to weight quality and speed.
-A value of 0.0 prefers fast providers, 1.0 high-quality providers.
-The default is _0.85_.
-</blockquote>
-
-h6. @-k --proxy <proxystring>@
-
-<blockquote>
-The proxy to use, if any.
-It is passed in the form: [protocol://][user:pass@]yourproxy.domain[:port]
-*Example:*
-* Proxy.fh-hof.de:3128
-* http://hman:rootroot@godserve.com:666
-
-Since internally libcurl is used the proxy may also read from env_vars like http_proxy automagically.
-</blockquote>
-
-h6. @-L --list@
-
-<blockquote>
-List all compiled in _providers_ and the corresponding _getter_.
-</blockquote>
-
 h6. @-F --formats <formatstring>@
 
 <blockquote>
@@ -248,6 +226,8 @@ that can not be converted to regular UTF8, but might return a subset of UTF8.
 This options forces @libglyr@ to prohibit those.
 </blockquote>
 
+h3. MISC OPTIONS
+
 h6. @-j --callback <cmd>@
 
 <blockquote>
@@ -260,4 +240,33 @@ expanded with the path to the item at runtime.
 Prints the items to the terminal.
 * @rm <path>@
 same as @-w null@
+</blockquote>
+
+h6. @-L --list@
+
+<blockquote>
+List all compiled in _providers_ and the corresponding _getter_.
+</blockquote>
+
+h6. @-v --verbosity <integer>@
+
+<blockquote>
+The verbosity level that is used by __libglyr__:
+* 0: No output, but fatal errors.
+* 1: Basic warnings.
+* 2: Normal informal output
+* 3: Basic debug output
+* 4: Full debug output
+</blockquote>
+
+h6. @-h --help@
+
+<blockquote>
+The very short version of this text.
+</blockquote>
+
+h6. @-V --version@
+
+<blockquote>
+Print version string and exit.
 </blockquote>
