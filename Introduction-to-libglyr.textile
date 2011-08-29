@@ -1,0 +1,47 @@
+Probably you expect phrases like "It's *so* easy!"
+Yupp, it _is_ easy.
+
+h6. This guide describes the API for C.
+If you ever had to do with _libcurl_ you might notice there are some very similar things here.
+First of all we have a thing called a _query_, you set options in this _query_, like the Artist, Album, or the singers hair colour, and also the type of Metadata you want, like 'coverart'. Then you give this _query_ to _glyr_get()_ and after some time you get back a list of _caches_. 
+Those _caches_ are the resulting items you use in your application. Yupp, that easy.
+
+h2. 
+
+h6. Now, let's see how this works in code:
+# We should init the library first.
+@glyr_init();@
+# Make sure we destroy it later.
+@atexit(glyr_cleanup);@
+# Let's make a new @query@:
+@GlyrQuery my_query;@
+# Set it to sane defaults:
+@glyr_init_query(&my_query);@
+# Say we want coverart.
+@glyr_opt_type(&my_query,GLYR_GET_COVERART);@
+# Set the artist.
+@glyr_opt_artist(&my_query,"Excrementory Grindfuckers");@
+# Set the album.
+@glyr_opt_album(&my_query,"Guts, Gore & Grind");@
+# Now order your items.
+@GlyrMemCache * list = glyr_get(&my_query,NULL,NULL);@
+# _list_ is the head of a doubly linked list of _caches_
+Each cache has a _data_ field, containing the data (here some unprintable image)
+Also, it has a pointer _next_, which (surprise) points to the next item in the list.
+We then can iterate over the results like this.
+@GlyrMemCache * it = list; 
+while(it != NULL) { printf("Image with size %d\n",it->size); it = it->next; }@
+# This will get you 0 or 1 image. Why? Because _glyr_opt_number()_ was set to 1.
+Try to change it and run again.
+# When done we should free the thing:
+@glyr_free_list(list);@
+# And this query isn't needed anymore. Free it:
+@glyr_destroy_query(&my_query);@
+
+h2. 
+
+h6. Links
+That above was a full program using libglyr. The cool thing: Normally that's all you need.
+A similar simple version can be found "here":https://github.com/sahib/glyr/blob/master/src/simple.c.
+You can compile this via @gcc simple.c -o simple -lglyr@
+If you're done with this: "Proceed with the next example.":https://github.com/sahib/glyr/wiki
