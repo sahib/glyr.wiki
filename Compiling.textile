@@ -1,10 +1,14 @@
 *Dependencies:*
+* glib >= 2.14
 * libcurl (devel and binary)
-* cmake 
+* cmake (required)
 * git (optional) 
 
-*Note:* For running `glyrc` you only need libcurl in binary form.
+h6. 
+*Note:* For running `glyrc` you only need libcurl and glib in binary form.
 The rest of the procedure is just easy:
+
+h3. Linux
 
 *If you have git installed:*
 * @git clone https://github.com/sahib/glyr.git@
@@ -20,6 +24,12 @@ _after_ downloading:
 
 Ruby bindings are compiled if -DSWIG_RUBY is passed additionally to the cmakeline.
 
-*Windows*
+h3. Windows
+
 The steps above should work for flawless for Linux/Mac OS X
 For Windows you gonna need the MinGW compiler with the libcurl packages installed.
+
+h3. Compiling applications
+
+Once installed you can compile applications that use libglyr like this:
+@gcc source.c -o binary -lglyr@
