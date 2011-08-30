@@ -11,6 +11,7 @@ _If you wanted to get started quickly:_
 # Look at "src/examples.c":https://github.com/sahib/glyr/blob/master/src/example.c
 # Look at "src/threads.c":https://github.com/sahib/glyr/blob/master/src/threads.c
 # Look at the "API Reference":http://sahib.github.com/glyr/doc/html/glyr_8h.html.
+# Look at the "datadescription.":https://github.com/sahib/glyr/wiki/Data-description
 # Look at "src/main.c":https://github.com/sahib/glyr/blob/master/src/main.c if you really haven't enough. All functions are called there at least once.
 
 h2. 
