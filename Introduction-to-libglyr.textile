@@ -40,6 +40,14 @@ Try to change it and run again.
 
 h2. 
 
+h6. Notes
+# Most of the time you will just use the @glyr_opt@ methods.
+# All default values for @glyr_opt@ are #defined in @types.h@; Example: @GLYR_DEFAULT_QSRATIO@
+# If you use libglyr in a musicplayer you want to run it in an own thread. Read on to "see an example.":https://github.com/sahib/glyr/blob/master/src/threads.c
+# Most of the default settings are sane. You're only required to set artist/album/title and the type.
+
+h2. 
+
 h6. Links
 That above was a full program using libglyr. The cool thing: Normally that's all you need.
 A similar simple version can be found "here":https://github.com/sahib/glyr/blob/master/src/simple.c.
