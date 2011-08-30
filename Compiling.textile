@@ -15,7 +15,7 @@ h3. Linux
 
 *else download a tarball:*
 * @wget --no-check-certificate http://github.com/sahib/glyr/tarball/master -O glyr.tar@
-* @tar xfv rmlint.tar@
+* @tar xfv glyr.tar@
 
 _after_ downloading:
 * @cd glyr@
@@ -33,3 +33,7 @@ h3. Compiling applications
 
 Once installed you can compile applications that use libglyr like this:
 @gcc source.c -o binary -lglyr@
+
+h3. Packages
+
+*Archlinux:* There is a package in the AUR.
