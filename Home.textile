@@ -7,12 +7,12 @@ See the @glyrc --help@ for the commandline interface.
 h6. 
 _If you wanted to get started quickly:_
 # Look at "the introduction":https://github.com/sahib/glyr/wiki/Introduction-to-libglyr
-# Look at "src/simple.c":https://github.com/sahib/glyr/blob/master/src/simple.c
-# Look at "src/examples.c":https://github.com/sahib/glyr/blob/master/src/example.c
-# Look at "src/threads.c":https://github.com/sahib/glyr/blob/master/src/threads.c
+# Look at "src/examples/simple.c":https://github.com/sahib/glyr/blob/master/src/examples/simple.c
+# Look at "src/examples/example.c":https://github.com/sahib/glyr/blob/master/src/examples/example.c
+# Look at "src/examples/threads.c":https://github.com/sahib/glyr/blob/master/src/examples/threads.c
 # Look at the "API Reference":http://sahib.github.com/glyr/doc/html/index.html.
 # Look at the "datadescription.":https://github.com/sahib/glyr/wiki/Data-description
-# Look at "src/main.c":https://github.com/sahib/glyr/blob/master/src/main.c if you really haven't enough. All functions are called there at least once.
+# Look at "src/glyrc/glyrc.c":https://github.com/sahib/glyr/blob/master/src/glyrc/glyrc.c if you really haven't enough. All functions are called there at least once.
 
 h2. 
 
