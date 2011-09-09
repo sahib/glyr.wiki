@@ -29,10 +29,22 @@ h3. Windows
 The steps above should work for flawless for Linux/Mac OS X
 For Windows you gonna need the MinGW compiler with the libcurl packages installed.
 
+h3. CMake Variables
+
+There are some vars you can adjust by setting on the commandline like this @-DVarname=value@:
+* CMAKE_INSTALL_PREFIX => a path, by default "/usr/local", you might want to change it to "/usr"
+* CMAKE_BUILD_TYPE => "debug" or "release"
+* LIB_SUFFIX => Some distris install libraries to lib64, you can use this to overwrite this.
+* INSTALL_BIN_DIR => Install binaries to <path>, relative to CMAKE_INSTALL_PREFIX
+* INSTALL_LIB_DIR => Install libraries to <path>, relative to CMAKE_INSTALL_PREFIX
+* INSTALL_INC_DIR => Install headers to <path>, relative to CMAKE_INSTALL_PREFIX
+
 h3. Compiling applications
 
 Once installed you can compile applications that use libglyr like this:
 @gcc source.c -o binary -lglyr@
+But you rather should use this form using @pkg-config@:
+@gcc source.c -o binary $(pkg-config --libs --cflags libglyr)@
 
 h3. Packages
 
