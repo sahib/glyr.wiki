@@ -32,6 +32,9 @@ Outputs file to _stdout_
 Outputs file to _stderr_
 ** @null@
 Outputs item nowhere
+
+If the given path is instead a regular filename, it will save the item at this exact path.
+For example: @--write /tmp/cover.png@ -> write to /tmp/cover.png even with --number > 1
 </blockquote> 
 
 
@@ -224,6 +227,21 @@ For textitems only.
 Some _providers_ (like_metrolyrics_) might return text with strange encodings,
 that can not be converted to regular UTF8, but might return a subset of UTF8.
 This options forces @libglyr@ to prohibit those.
+</blockquote>
+
+h3. DATABASE OPTIONS
+
+h6. @-c --cache <dir>@
+
+<blockquote>
+Cache all items you search in a file called metadata.db in the directory <dir>.
+If you ask for this item more than once it gets fetched from the cache, which is obviously much faster.
+</blockquote>
+
+h6. @-y --drop@
+
+<blockquote>
+Look up the item specified with --artist, --album and so forth and delete it from the cache pointed by --cache. --number controls the max. amount of deleted items, also --from is supported.
 </blockquote>
 
 h3. MISC OPTIONS
