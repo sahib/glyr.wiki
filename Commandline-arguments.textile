@@ -57,6 +57,12 @@ to guess your language by your locale.
 This is the default behavior.
 </blockquote>
 
+h6. @-o --only-lang@
+
+<blockquote>
+Only query providers that offer language-specific content. (Only useful with --lang)
+</blockquote>
+
 h6. @-f --fuzzyness <integer>@
 
 <blockquote>
@@ -238,10 +244,28 @@ Cache all items you search in a file called metadata.db in the directory <dir>.
 If you ask for this item more than once it gets fetched from the cache, which is obviously much faster.
 </blockquote>
 
-h6. @-y --drop@
+h6. @cache select [Query]@
 
 <blockquote>
-Look up the item specified with --artist, --album and so forth and delete it from the cache pointed by --cache. --number controls the max. amount of deleted items, also --from is supported.
+Selects data from the cache; you can use any other option behind this.
+*Example:* Search for two items in cache and print them.
+@glyrc cache select lyrics -a Knorkator -t 'A' -n 2 --cache /tmp them@
+</blockquote>
+
+h6. @cache delete [Query]@
+
+<blockquote>
+Deletes data from the cache; you can use any other option behind this.
+*Example:* Delete artist/album
+@glyrc cache delete cover -a Equilibrium -b Sagas --cache /tmp@
+</blockquote>
+
+h6. @cache list@
+
+<blockquote>
+Lists all data in the cache.
+*Example:* 
+@glyrc cache list --cache /tmp@
 </blockquote>
 
 h3. MISC OPTIONS
