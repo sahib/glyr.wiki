@@ -2,11 +2,12 @@
 * glib >= 2.14
 * libcurl (devel and binary)
 * cmake (required)
+* SQLite (required, may be optional later)
 * git (optional) 
 
-h6. 
-*Note:* For running `glyrc` you only need libcurl and glib in binary form.
-The rest of the procedure is just easy:
+*Note:* 
+For running `glyrc` you only need libcurl and glib in binary form, 
+not the developement packages!
 
 h3. Linux
 
@@ -34,6 +35,7 @@ h3. CMake Variables
 There are some vars you can adjust by setting on the commandline like this @-DVarname=value@:
 * CMAKE_INSTALL_PREFIX => a path, by default "/usr/local", you might want to change it to "/usr"
 * CMAKE_BUILD_TYPE => "debug" or "release"
+* -DTEST="[true|false]" => Enables or disables tests.
 * LIB_SUFFIX => Some distris install libraries to lib64, you can use this to overwrite this.
 * INSTALL_BIN_DIR => Install binaries to <path>, relative to CMAKE_INSTALL_PREFIX
 * INSTALL_LIB_DIR => Install libraries to <path>, relative to CMAKE_INSTALL_PREFIX
