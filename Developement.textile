@@ -5,7 +5,7 @@
   * If you want to develop a provider, i.e. for some great lyrics-site: 
   Just look at the existing providers and add your's to @register_plugins.c@ - Thanks!
   * If you want to add some new type of metadata (fetcher), also use the existing examples.
-  Also, add it to @register_plugins.c@ - libglyr is made for hackability.
+  Also, add it to @register_plugins.c@.
   * Due to _GLib_ vaglrind finds some 'memcpy overlaps' - you can safely ignore these, as long they are in _GLib_ itself. 
   * Valgrind shows about 5K __still reachable__ memory; those seem to happen mostly in _GLib_ and _libcurl_
 
