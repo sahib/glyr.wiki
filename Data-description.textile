@@ -32,3 +32,5 @@ Text, no special rules. When __glyr_opt_force_utf8()__ is set, valid UTF8.
 Text, no special rules. When __glyr_opt_force_utf8()__ is set, valid UTF8.
 # @GLYR_GET_ALBUMLIST@
 Albumtitle, UTF8. One title for each cache.
+# @GLYR_GET_BACKDROPS@
+Fetches a background image for a certain artist.
