@@ -12,11 +12,15 @@ _If you wanted to get started quickly:_
 # Look at "src/examples/threads.c":https://github.com/sahib/glyr/blob/master/src/examples/threads.c
 # Look at the "API Reference":http://sahib.github.com/glyr/doc/html/index.html.
 # Look at the "datadescription.":https://github.com/sahib/glyr/wiki/Data-description
+# Look at the "other examples":https://github.com/sahib/glyr/blob/master/src/examples/ if you like.
 # Look at "src/glyrc/glyrc.c":https://github.com/sahib/glyr/blob/master/src/glyrc/glyrc.c if you really haven't enough. All functions are called there at least once.
 
-h2. 
+h2. If you want to use a language other than C:
 
-_If you want to use a language other than C:_
+*Note:*
+_This information is outdated. The Ruby wrapper has been discontinued, but is still working. 
+Also other languages, should be still easy to support via SWIG._
+
 # Look at the 4 first links above, they should be easy enough to understand if you know any C-like language.
 # Bindings can be done for every language SWIG supports.
 # Currently official bindings are only provided for Ruby.
