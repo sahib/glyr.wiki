@@ -29,8 +29,10 @@ h3. Mac OS X
 
 The instructions for Linux are almost the same, but a few more steps may be needed:
 
-* libintl is needed, install it from here https://code.google.com/p/rudix/downloads/detail?name=static-libintl-0.18.1.1-5.pkg
+* libintl is needed, install it from here @https://code.google.com/p/rudix/downloads/detail?name=static-libintl-0.18.1.1-5.pkg@
 * You may need to link @sqlite3.pc@ to @/usr/local/pkgconfig/@ with  @$ brew link --force sqlite@
+* Details: @https://github.com/sahib/glyr/issues/34@
+
 h3. Windows
 
 For Windows you gonna need the MinGW compiler with the libcurl packages installed.
