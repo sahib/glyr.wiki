@@ -63,7 +63,7 @@ h6. @-o --only-lang@
 Only query providers that offer language-specific content. (Only useful with --lang)
 </blockquote>
 
-h6. @-f --fuzzyness <integer>@
+h6. @-z --fuzzyness <integer>@
 
 <blockquote>
 @libglyr@ features fuzzy matching to enhance searchresults.
