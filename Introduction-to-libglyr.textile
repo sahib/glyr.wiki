@@ -16,7 +16,7 @@ h6. Now, let's see how this works in code:
 # Let's make a new @query@:
 @GlyrQuery my_query;@
 # Set it to sane defaults:
-@glyr_init_query(&my_query);@
+@glyr_query_init(&my_query);@
 # Say we want coverart.
 @glyr_opt_type(&my_query,GLYR_GET_COVERART);@
 # Set the artist.
