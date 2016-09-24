@@ -36,7 +36,7 @@ Try to change it and run again.
 # When done we should free the thing:
 @glyr_free_list(list);@
 # And this query isn't needed anymore. Free it:
-@glyr_destroy_query(&my_query);@
+@glyr_query_destroy(&my_query);@
 
 h2. 
 
